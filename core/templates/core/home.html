@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nc-django-sample</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+    h1 { color: var(--accent); margin-bottom: 4px; }
+    p.lead { color: #94a3b8; margin-top: 0; }
+    ul { list-style: none; padding: 0; }
+    li { background: var(--card); padding: 16px 20px; border-radius: 10px; margin-bottom: 12px; }
+    .title { font-weight: 600; }
+    .badge { font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+             background: var(--accent); color: #0f172a; padding: 2px 8px; border-radius: 999px; }
+    .empty { color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>nc-django-sample</h1>
+    <p class="lead">A minimal Django starter project.</p>
+    <h2>Tasks</h2>
+    <ul>
+      {% for task in tasks %}
+        <li>
+          <span class="title">{{ task.title }}</span>
+          <span class="badge">{{ task.get_status_display }}</span>
+          {% if task.description %}<div>{{ task.description }}</div>{% endif %}
+        </li>
+      {% empty %}
+        <li class="empty">No tasks yet. Add some in the <a href="/admin/">admin</a>.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
