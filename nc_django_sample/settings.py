@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -25,7 +26,17 @@ SECRET_KEY = 'django-insecure-62jhx4!e2%$3$3*dq8m&3(!8cach(nwms=**hbgr%qj4^_61+s
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# Hosts allowed to serve this app. Add extras via the ALLOWED_HOSTS env var
+# (comma-separated), e.g. ALLOWED_HOSTS="example.com,www.example.com".
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "ncdjangosample.naijacloud.app",
+    ".naijacloud.app",
+]
+ALLOWED_HOSTS += [
+    h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()
+]
 
 
 # Application definition
